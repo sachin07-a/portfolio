@@ -498,3 +498,44 @@ if (spCard) {
     try { connectSocket(); } catch {}
   }
 }
+
+const termBox = document.querySelector('[data-terminal]');
+if (termBox) {
+  const outEl = termBox.querySelector('[data-term-output]');
+  const formEl = termBox.querySelector('[data-term-form]');
+  const inputEl = termBox.querySelector('[data-term-input]');
+  const commands = {
+    whoami: 'Sachin · CSE (AI & Data Science) @ DSU, Bengaluru — shipping web & AI builds.',
+    stack: 'Languages: Python, C, C++, JS, TS, SQL · Web: React, Vite, Tailwind, Node, Express, FastAPI, MongoDB · Learning: DSA, NumPy, Pandas, n8n, PyTorch.',
+    projects: 'ANTI-PROXY1 (Face Biometrics + GPS), REA-PLANT, Swiggy UI, Microsoft UI, Porsche 911 GT3, EDUFLEX.',
+    resume: 'Resume ready → click "My resume" in Get in touch or open Sachin-Resume.pdf.',
+    contact: 'Email: 108.pixell@gmail.com · GitHub: @sachin07-a · Open to internships, collaborations & hackathons.',
+    help: 'Available commands: whoami, stack, projects, resume, contact, clear'
+  };
+  const runTermCmd = (raw) => {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    if (cmd === 'clear') {
+      outEl.replaceChildren();
+      return;
+    }
+    const pCmd = document.createElement('p');
+    pCmd.className = 'term-cmd';
+    const sig = document.createElement('span');
+    sig.textContent = '$';
+    pCmd.append(sig, document.createTextNode(cmd));
+
+    const pRes = document.createElement('p');
+    pRes.className = 'term-res';
+    pRes.textContent = commands[cmd] || `command not found: ${cmd} (try: whoami, stack, projects, resume, contact)`;
+    outEl.replaceChildren(pCmd, pRes);
+  };
+  termBox.querySelectorAll('[data-term-cmd]').forEach((btn) => {
+    btn.addEventListener('click', () => runTermCmd(btn.getAttribute('data-term-cmd')));
+  });
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runTermCmd(inputEl.value);
+    inputEl.value = '';
+  });
+}

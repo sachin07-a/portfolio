@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=38" />
+    <link rel="stylesheet" href="styles.css?v=39" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -67,6 +67,28 @@
           <div class="fact"><span class="fact-label">Studying</span><strong>CSE · AI &amp; Data Science</strong><small>Dayanand Sagar University</small></div>
           <div class="fact"><span class="fact-label">Based in</span><strong>Bengaluru, India</strong><small>Open to learning opportunities</small></div>
           <div class="fact"><span class="fact-label">Now exploring</span><strong>DSA · AI workflows</strong><small>Python, C++, NumPy, Pandas</small></div>
+        </div>
+        <div class="about-terminal reveal" data-terminal>
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i><span>sachin@portfolio ~ %</span></div>
+            <span class="term-badge">interactive</span>
+          </div>
+          <div class="term-output" data-term-output aria-live="polite">
+            <p class="term-cmd"><span>$</span> whoami</p>
+            <p class="term-res">Sachin · CSE (AI &amp; Data Science) @ DSU, Bengaluru — shipping web &amp; AI builds.</p>
+          </div>
+          <div class="term-chips" aria-label="Quick terminal commands">
+            <button type="button" data-term-cmd="whoami">whoami</button>
+            <button type="button" data-term-cmd="stack">stack</button>
+            <button type="button" data-term-cmd="projects">projects</button>
+            <button type="button" data-term-cmd="resume">resume</button>
+            <button type="button" data-term-cmd="contact">contact</button>
+            <button type="button" data-term-cmd="clear">clear</button>
+          </div>
+          <form class="term-form" data-term-form>
+            <label class="term-prompt" for="term-input">$</label>
+            <input id="term-input" class="term-input" data-term-input type="text" placeholder="Type whoami, stack, projects, resume, contact…" autocomplete="off" spellcheck="false" />
+          </form>
         </div>
       </section>
 
@@ -181,9 +203,62 @@
         </div>
       </section>
 
+      <section id="shelf" class="shelf section-wrap section-pad">
+        <div class="section-kicker"><span>06</span><span>Inspiration shelf</span></div>
+        <div class="work-heading"><h2>What's shaping<br /><span>my craft.</span></h2><p>Resources, workflows, and studies fueling my daily learning right now.</p></div>
+        <div class="shelf-grid">
+          <article class="shelf-card reveal">
+            <p class="shelf-tag shelf-tag-green">DSA</p>
+            <h3>Striver A2Z Sheet</h3>
+            <p>Practicing core problem-solving patterns, recursion, graphs, and DP in C++ and Python.</p>
+          </article>
+          <article class="shelf-card reveal reveal-delay">
+            <p class="shelf-tag shelf-tag-purple">AI / ML</p>
+            <h3>PyTorch &amp; FastAPI</h3>
+            <p>Turning data notebooks, prompt systems, and n8n workflows into real shipped web apps.</p>
+          </article>
+          <article class="shelf-card reveal">
+            <p class="shelf-tag shelf-tag-rose">Design</p>
+            <h3>UI Micro-Studies</h3>
+            <p>Rebuilding sharp landing pages from scratch to study typography, layout rhythm, and motion.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="journey" class="journey section-wrap section-pad">
+        <div class="section-kicker"><span>07</span><span>Journey</span></div>
+        <div class="work-heading"><h2>Milestones<br /><span>so far.</span></h2><p>Education, community workshops, and builds along the way.</p></div>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot dot-green" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-date">2026 · Present</p>
+              <h3>B.Tech CSE (AI &amp; Data Science) · Dayanand Sagar University</h3>
+              <p>Building full-stack &amp; applied AI projects like ANTI-PROXY1 while sharpening DSA in C++ and Python.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal reveal-delay">
+            <span class="timeline-dot dot-purple" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-date">Nov 2026</p>
+              <h3>Commit Zero · ACM Student Chapter, DSU &amp; Infosys Springboard</h3>
+              <p>Completed hands-on open-source Git collaboration workshop and Python Fundamentals certification.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot dot-orange" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-date">Aug 2026</p>
+              <h3>Fund My Crazy · Google Student Ambassador Program</h3>
+              <p>Participated in the Google Student Ambassador community ideation &amp; pitch event at DSU.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <section id="contact" class="contact section-wrap section-pad">
         <div class="contact-panel">
-          <div class="section-kicker"><span>06</span><span>Get in touch</span></div>
+          <div class="section-kicker"><span>08</span><span>Get in touch</span></div>
           <h2>Have a problem<br /><em>worth solving?</em></h2>
           <p>I’m open to internships, developer roles, collaborations, and conversations about building better things on the web.</p>
           <a class="email-link" href="mailto:108.pixell@gmail.com">108.pixell@gmail.com <span>↗</span></a>
@@ -226,9 +301,11 @@
       <a class="rail-item" href="#work"><span class="rail-label">Work</span><span class="rail-dot" aria-hidden="true"></span></a>
       <a class="rail-item" href="#commits"><span class="rail-label">Commits</span><span class="rail-dot" aria-hidden="true"></span></a>
       <a class="rail-item" href="#certificates"><span class="rail-label">Certificates</span><span class="rail-dot" aria-hidden="true"></span></a>
+      <a class="rail-item" href="#shelf"><span class="rail-label">Shelf</span><span class="rail-dot" aria-hidden="true"></span></a>
+      <a class="rail-item" href="#journey"><span class="rail-label">Journey</span><span class="rail-dot" aria-hidden="true"></span></a>
       <a class="rail-item" href="#contact"><span class="rail-label">Contact</span><span class="rail-dot" aria-hidden="true"></span></a>
     </nav>
     <footer class="site-footer section-wrap"><span>© 2026 Sachin</span><span>Built with curiosity <span class="footer-spark">✨</span></span><a href="#top">Back to top ↑</a></footer>
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=10"></script>
   </body>
 </html>
