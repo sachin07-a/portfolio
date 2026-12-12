@@ -278,3 +278,14 @@ body{overflow-x:clip}
   .ms-logo{font-size:26px;gap:10px}
   .ms-logo svg{width:40px;height:40px}
 }
+/* Slightly taller UI-study cards (3rd, 5th, 6th) with clear top strip for UI STUDY labels */
+.project-grid>.project-card:nth-child(3),.project-grid>.project-card:nth-child(5),.project-grid>.project-card:nth-child(6){min-height:392px}
+.project-grid .visual-swiggy,.project-grid .visual-porsche,.project-grid .visual-eduflex{min-height:388px;padding-top:10px}
+.visual-swiggy{background:#FF5200}
+.visual-porsche,.visual-eduflex{background:#FFFFFF}
+.visual-swiggy .project-shot,.visual-porsche .project-shot,.visual-eduflex .project-shot{top:34px;height:calc(100% - 34px);object-position:center top;filter:none}
+.visual-swiggy:after{top:34px}
+@media(max-width:800px){
+  .project-grid>.project-card:nth-child(3),.project-grid>.project-card:nth-child(5),.project-grid>.project-card:nth-child(6){min-height:420px}
+  .project-grid .visual-swiggy,.project-grid .visual-porsche,.project-grid .visual-eduflex{height:215px;min-height:215px}
+}
