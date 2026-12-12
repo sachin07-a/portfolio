@@ -92,8 +92,7 @@ body{background:#050505}
   .project-info h3{font-size:22px}
   .project-tags{padding:14px 18px 20px}
   .all-work{width:100%;justify-content:center;margin-top:28px}
-  .contact-panel{padding:42px 22px 44px}
-  .contact-panel:after{width:210px;height:210px;right:-65px;top:-75px;pointer-events:none}
+  .contact-panel{padding:0}
   .contact-panel .section-kicker{margin-bottom:28px}
   .contact-panel h2{font-size:clamp(2.1rem,9.2vw,3.2rem);margin-bottom:20px}
   .contact-panel>p{font-size:15px;margin-bottom:26px}
@@ -122,4 +121,12 @@ body{background:#050505}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .ticker-track{animation:none}
+}
+/* Open borderless Get in touch section */
+.contact{border-top:1px solid var(--line);padding-top:138px}
+.contact-panel{background:transparent;border:0;padding:0;overflow:visible}
+.contact-panel:after{display:none}
+@media(max-width:800px){
+  .contact{padding-top:72px}
+  .contact-panel{padding:0}
 }
