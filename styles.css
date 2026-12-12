@@ -229,6 +229,14 @@ body{overflow-x:clip}
 @media(max-width:480px){
   .resume-download{width:100%;justify-content:center}
 }
+/* Top-left LinkedIn & GitHub header icons */
+.header-socials{display:flex;align-items:center;gap:10px}
+.header-social-link{width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid var(--line);color:var(--ink);transition:color .2s ease,border-color .2s ease,transform .2s ease}
+.header-social-link:hover{color:var(--acid);border-color:var(--acid);transform:translateY(-2px)}
+.site-header .nav-links{margin-left:0}
+@media(hover:none),(pointer:coarse){
+  .header-social-link:hover{transform:none}
+}
 /* Neutral card hover borders and dark labels on card images */
 .project-card:hover,.cert-card:hover{border-color:var(--line)}
 .visual-swiggy .visual-chip,.visual-porsche .visual-chip,.visual-eduflex .visual-chip{color:#050505;font-weight:500}
