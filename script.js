@@ -116,13 +116,173 @@ if (ghCard) {
   const scroller = ghCard.querySelector('[data-gh-scroll]');
   const totalEl = ghCard.querySelector('[data-gh-total]');
   const noteEl = ghCard.querySelector('[data-gh-note]');
+  const graphWrap = document.querySelector('[data-gh-graph]');
+  const graphScroller = document.querySelector('[data-gh-graph-scroll]');
+  const rangeEl = document.querySelector('[data-gh-range]');
   const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const renderGraph = (days) => {
+    if (!graphWrap || !days.length) return;
+    const recent = days.slice(-31);
+    const total31 = recent.reduce((sum, d) => sum + (d.count || 0), 0);
+    if (rangeEl) rangeEl.textContent = `${total31.toLocaleString()} commits`;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const W = 780, H = 250, padL = 52, padR = 18, padT = 16, padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = Math.max(...recent.map((d) => d.count || 0), 5);
+    const step = maxVal <= 25 ? 5 : maxVal <= 60 ? 5 : maxVal <= 120 ? 10 : Math.ceil(maxVal / 6 / 10) * 10;
+    const yMax = Math.ceil(maxVal / step) * step;
+
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.classList.add('gh-graph-svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const defs = document.createElementNS(svgNS, 'defs');
+    const grad = document.createElementNS(svgNS, 'linearGradient');
+    grad.setAttribute('id', 'ghAreaGrad');
+    grad.setAttribute('x1', '0');
+    grad.setAttribute('y1', '0');
+    grad.setAttribute('x2', '0');
+    grad.setAttribute('y2', '1');
+    const s1 = document.createElementNS(svgNS, 'stop');
+    s1.setAttribute('offset', '0%');
+    s1.setAttribute('stop-color', '#3b82f6');
+    s1.setAttribute('stop-opacity', '0.22');
+    const s2 = document.createElementNS(svgNS, 'stop');
+    s2.setAttribute('offset', '100%');
+    s2.setAttribute('stop-color', '#3b82f6');
+    s2.setAttribute('stop-opacity', '0');
+    grad.append(s1, s2);
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    const gridG = document.createElementNS(svgNS, 'g');
+    for (let v = 0; v <= yMax; v += step) {
+      const y = padT + plotH - (v / yMax) * plotH;
+      const line = document.createElementNS(svgNS, 'line');
+      line.classList.add('gh-graph-grid');
+      line.setAttribute('x1', String(padL));
+      line.setAttribute('x2', String(W - padR));
+      line.setAttribute('y1', y.toFixed(1));
+      line.setAttribute('y2', y.toFixed(1));
+      gridG.appendChild(line);
+
+      const lbl = document.createElementNS(svgNS, 'text');
+      lbl.classList.add('gh-graph-axis');
+      lbl.setAttribute('x', String(padL - 10));
+      lbl.setAttribute('y', (y + 3.5).toFixed(1));
+      lbl.setAttribute('text-anchor', 'end');
+      lbl.textContent = String(v);
+      gridG.appendChild(lbl);
+    }
+
+    const pts = recent.map((item, i) => ({
+      x: padL + (recent.length > 1 ? (i / (recent.length - 1)) * plotW : plotW / 2),
+      y: padT + plotH - ((item.count || 0) / yMax) * plotH,
+      ...item,
+    }));
+
+    pts.forEach((p) => {
+      const vLine = document.createElementNS(svgNS, 'line');
+      vLine.classList.add('gh-graph-grid');
+      vLine.setAttribute('x1', p.x.toFixed(1));
+      vLine.setAttribute('x2', p.x.toFixed(1));
+      vLine.setAttribute('y1', String(padT));
+      vLine.setAttribute('y2', String(padT + plotH));
+      gridG.appendChild(vLine);
+
+      const dayLbl = document.createElementNS(svgNS, 'text');
+      dayLbl.classList.add('gh-graph-axis');
+      dayLbl.setAttribute('x', p.x.toFixed(1));
+      dayLbl.setAttribute('y', String(padT + plotH + 18));
+      dayLbl.setAttribute('text-anchor', 'middle');
+      dayLbl.textContent = String(Number(p.date.split('-')[2]));
+      gridG.appendChild(dayLbl);
+    });
+
+    const yTitle = document.createElementNS(svgNS, 'text');
+    yTitle.classList.add('gh-graph-axis-title');
+    yTitle.setAttribute('transform', `translate(14 ${(padT + plotH / 2).toFixed(1)}) rotate(-90)`);
+    yTitle.setAttribute('text-anchor', 'middle');
+    yTitle.textContent = 'Contributions';
+
+    const xTitle = document.createElementNS(svgNS, 'text');
+    xTitle.classList.add('gh-graph-axis-title');
+    xTitle.setAttribute('x', (padL + plotW / 2).toFixed(1));
+    xTitle.setAttribute('y', String(H - 6));
+    xTitle.setAttribute('text-anchor', 'middle');
+    xTitle.textContent = 'Days';
+    gridG.append(yTitle, xTitle);
+    svg.appendChild(gridG);
+
+    // Monotone cubic Hermite spline so flat 0-commit stretches never dip below the x-axis.
+    const secants = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      secants.push((pts[i + 1].y - pts[i].y) / (pts[i + 1].x - pts[i].x));
+    }
+    const tangents = pts.map((_, i) => {
+      if (i === 0) return secants[0] || 0;
+      if (i === pts.length - 1) return secants[secants.length - 1] || 0;
+      const a = secants[i - 1], b = secants[i];
+      if (a * b <= 0) return 0;
+      const avg = (a + b) / 2;
+      const cap = 3 * Math.min(Math.abs(a), Math.abs(b));
+      return Math.sign(avg) * Math.min(Math.abs(avg), cap);
+    });
+
+    let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    const minY = padT, maxY = padT + plotH;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      const dx = p1.x - p0.x;
+      const cp1x = p0.x + dx / 3;
+      const cp1y = Math.max(minY, Math.min(maxY, p0.y + (tangents[i] * dx) / 3));
+      const cp2x = p1.x - dx / 3;
+      const cp2y = Math.max(minY, Math.min(maxY, p1.y - (tangents[i + 1] * dx) / 3));
+      lineD += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+    }
+
+    const area = document.createElementNS(svgNS, 'path');
+    area.setAttribute('d', `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${maxY} L ${pts[0].x.toFixed(1)} ${maxY} Z`);
+    area.setAttribute('fill', 'url(#ghAreaGrad)');
+
+    const strokePath = document.createElementNS(svgNS, 'path');
+    strokePath.classList.add('gh-graph-line');
+    strokePath.setAttribute('d', lineD);
+    svg.append(area, strokePath);
+
+    const ptsG = document.createElementNS(svgNS, 'g');
+    pts.forEach((p) => {
+      const c = document.createElementNS(svgNS, 'circle');
+      c.classList.add('gh-graph-point');
+      c.setAttribute('cx', p.x.toFixed(1));
+      c.setAttribute('cy', p.y.toFixed(1));
+      c.setAttribute('r', '3.6');
+      const [y, m, d] = p.date.split('-').map(Number);
+      const t = document.createElementNS(svgNS, 'title');
+      const txt = p.count === 0 ? 'No contributions' : `${p.count} contribution${p.count === 1 ? '' : 's'}`;
+      t.textContent = `${txt} on ${monthsShort[m - 1]} ${d}, ${y}`;
+      c.appendChild(t);
+      ptsG.appendChild(c);
+    });
+    svg.appendChild(ptsG);
+
+    graphWrap.replaceChildren(svg);
+    if (graphScroller) graphScroller.scrollLeft = graphScroller.scrollWidth;
+  };
 
   const renderFallback = () => {
     totalEl.textContent = 'Live GitHub contribution history';
     board.style.display = 'block';
     board.innerHTML = `<img class="gh-fallback-chart" src="https://ghchart.rshah.org/2f6f1b/${encodeURIComponent(user)}" alt="GitHub contribution heatmap for ${user}" loading="lazy" />`;
     if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+    if (graphWrap) {
+      if (rangeEl) rangeEl.textContent = 'Live GitHub';
+      graphWrap.innerHTML = `<img class="gh-fallback-chart" src="https://github-readme-activity-graph.vercel.app/graph?username=${encodeURIComponent(user)}&theme=github-light&hide_border=true&area=true" alt="GitHub contribution graph for ${user}" loading="lazy" />`;
+      if (graphScroller) graphScroller.scrollLeft = graphScroller.scrollWidth;
+    }
   };
 
   const ctrl = new AbortController();
@@ -196,6 +356,7 @@ if (ghCard) {
       grid.appendChild(frag);
       board.replaceChildren(monthsRow, daysCol, grid);
       if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+      renderGraph(days);
     })
     .catch(() => {
       clearTimeout(timer);

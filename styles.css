@@ -485,3 +485,27 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 .tag-list .tech-icon img,.project-tags .tech-icon img{position:relative;z-index:1;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .tag-list .tech-icon:hover img,.tag-list .tech-icon:active img,.project-tags .tech-icon:hover img,.project-tags .tech-icon:active img{transform:scale(1.08)}
 .skill-group-wide{grid-column:1/-1}
+/* Live 31-day GitHub contribution line graph card */
+.gh-graph-card{
+  max-width:860px;
+  margin:24px auto 0;
+  padding:22px 24px 18px;
+  border:2px solid transparent;
+  border-radius:22px;
+  background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(135deg,rgba(167,243,208,.85) 0%,rgba(186,230,253,.82) 38%,rgba(221,214,254,.85) 72%,rgba(254,205,211,.78) 100%) border-box;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),0 0 0 1px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.07);
+}
+.gh-graph-head{margin-bottom:14px}
+.gh-graph-title{color:#2563eb}
+.gh-range-pill{font:500 11px var(--mono);color:#1d4ed8;background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.gh-graph-wrap{width:100%}
+.gh-graph-svg{width:100%;min-width:580px;height:auto;display:block;overflow:visible}
+.gh-graph-grid{stroke:rgba(15,23,42,.1);stroke-width:1;stroke-dasharray:2 3}
+.gh-graph-axis{fill:var(--muted);font:400 10px var(--mono)}
+.gh-graph-axis-title{fill:#2563eb;font:500 11px var(--mono)}
+.gh-graph-line{fill:none;stroke:#3b82f6;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.gh-graph-point{fill:#ffffff;stroke:#3b82f6;stroke-width:2;cursor:pointer;transition:r .15s ease,fill .15s ease}
+.gh-graph-point:hover{fill:#3b82f6}
+@media(max-width:640px){
+  .gh-graph-card{padding:16px 16px 14px;margin-top:18px}
+}
