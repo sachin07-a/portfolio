@@ -363,3 +363,40 @@ if (ghCard) {
       renderFallback();
     });
 }
+
+const railItems = [...document.querySelectorAll('.section-rail .rail-item')];
+if (railItems.length) {
+  const railTargets = railItems
+    .map((link) => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+    .filter((item) => item.el);
+  let railTick = false;
+  const updateRail = () => {
+    railTick = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    let active = railTargets[0];
+    if (atBottom) {
+      active = railTargets[railTargets.length - 1];
+    } else {
+      const marker = window.innerHeight * 0.42;
+      for (const item of railTargets) {
+        if (item.el.getBoundingClientRect().top <= marker) active = item;
+      }
+    }
+    railTargets.forEach(({ link }) => {
+      const isCur = link === active.link;
+      link.classList.toggle('is-active', isCur);
+      if (isCur) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const onRailScroll = () => {
+    if (!railTick) {
+      railTick = true;
+      requestAnimationFrame(updateRail);
+    }
+  };
+  window.addEventListener('scroll', onRailScroll, { passive: true });
+  window.addEventListener('resize', onRailScroll, { passive: true });
+  window.addEventListener('hashchange', onRailScroll, { passive: true });
+  updateRail();
+}
