@@ -645,6 +645,8 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 .contact-bottom .contact-links{margin-top:0;gap:10px}
 .contact-bottom .contact-links a{padding:10px 15px}
 .spotify-card{
+  position:relative;
+  overflow:hidden;
   display:flex;
   align-items:center;
   gap:13px;
@@ -653,31 +655,50 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
   padding:12px 14px;
   border-radius:18px;
   border:1.5px solid transparent;
-  background:linear-gradient(145deg,#ffffff 0%,#f7fbfa 58%,#f5f3ff 100%) padding-box,linear-gradient(135deg,rgba(167,243,208,.92) 0%,rgba(186,230,253,.9) 38%,rgba(221,214,254,.92) 72%,rgba(254,205,211,.85) 100%) border-box;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),0 6px 18px rgba(15,23,42,.06);
+  background:linear-gradient(135deg,#e7fff0 0%,#d3fce6 46%,#dff4ff 100%) padding-box,linear-gradient(135deg,rgba(29,185,84,.62) 0%,rgba(56,189,248,.58) 55%,rgba(167,139,250,.56) 100%) border-box;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),inset 0 -2px 6px rgba(29,185,84,.12),0 10px 24px rgba(29,185,84,.14);
   color:var(--ink);
   min-width:0;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .22s ease;
 }
-.spotify-card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 12px 26px rgba(29,185,84,.16)}
+.spotify-card:before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.82) 50%,transparent 80%);
+  transform:translateX(-140%);
+  transition:transform .55s ease;
+  pointer-events:none;
+}
+.spotify-card:hover{
+  transform:translateY(-3px) scale(1.015);
+  background:linear-gradient(135deg,#dbffe8 0%,#c4fad9 46%,#d2efff 100%) padding-box,linear-gradient(135deg,rgba(29,185,84,.8) 0%,rgba(56,189,248,.72) 55%,rgba(167,139,250,.72) 100%) border-box;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 14px 28px rgba(29,185,84,.22);
+}
+.spotify-card:hover:before{transform:translateX(140%)}
 .spotify-art{
+  position:relative;
+  z-index:1;
   width:52px;
   height:52px;
   border-radius:12px;
-  background:#f1f5f9;
-  border:1px solid rgba(15,23,42,.08);
+  background:rgba(255,255,255,.85);
+  border:1px solid rgba(29,185,84,.2);
   display:grid;
   place-items:center;
   overflow:hidden;
   flex-shrink:0;
 }
 .spotify-art img{width:100%;height:100%;object-fit:cover;display:block}
-.spotify-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.spotify-meta{position:relative;z-index:1;min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .spotify-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .spotify-status{font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#15803d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spotify-card.is-idle .spotify-status{color:var(--muted)}
-.spotify-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font:500 10px/1 var(--mono);background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;flex-shrink:0}
-.spotify-card.is-idle .spotify-pill{background:#f1f5f9;color:var(--muted);border-color:#e2e8f0}
+.spotify-card.is-idle .spotify-status{color:#166534}
+.spotify-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font:500 10px/1 var(--mono);background:rgba(255,255,255,.86);color:#15803d;border:1px solid rgba(29,185,84,.3);flex-shrink:0}
+.spotify-card.is-idle .spotify-pill{background:rgba(255,255,255,.78);color:#166534;border-color:rgba(29,185,84,.22)}
+@media(min-width:1120px){
+  .spotify-card{margin-right:-28px}
+}
 .spotify-eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
 .spotify-eq i{width:2.5px;height:4px;border-radius:99px;background:#1DB954;display:block;animation:spEq .85s ease-in-out infinite alternate}
 .spotify-eq i:nth-child(2){animation-delay:.2s;animation-duration:.68s}
