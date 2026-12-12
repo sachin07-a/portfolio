@@ -313,3 +313,15 @@ body,.site-header,.ticker{background:#ffffff}
 @media(max-width:800px){
   .hero-profile-photo{box-shadow:10px 10px 0 rgba(12,12,12,.1)}
 }
+/* Theme-colored section headings and matching section accents */
+h1 em,#about h2 span,.skills-section h2 span,#work h2 span,#certificates h2 span,#contact h2 em{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100%)}
+#about h2 span{background-image:linear-gradient(110deg,#0f766e 0%,#2f6f1b 100%)}
+.skills-section h2 span{background-image:linear-gradient(110deg,#5b3df5 0%,#0f766e 100%)}
+#work h2 span{background-image:linear-gradient(110deg,#d94e1f 0%,#c82563 100%)}
+#certificates h2 span{background-image:linear-gradient(110deg,#c82563 0%,#5b3df5 100%)}
+#contact h2 em{background-image:linear-gradient(110deg,#2f6f1b 0%,#0f766e 52%,#5b3df5 100%)}
+#about .section-kicker span:first-child{color:#0f766e}
+.skills-section .section-kicker span:first-child{color:#5b3df5}
+#work .section-kicker span:first-child,#work .project-type,#work .project-arrow{color:#d94e1f}
+#certificates .section-kicker span:first-child,#certificates .project-type,#certificates .project-arrow{color:#c82563}
