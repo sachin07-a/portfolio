@@ -7,8 +7,8 @@ if (glow && window.matchMedia('(pointer: fine)').matches) {
 }
 
 const deckConfigs = [
-  { gridSel: '.project-grid', cardSel: ':scope > .project-card', gapDesktop: 88, gapMobile: 56 },
-  { gridSel: '.timeline', cardSel: ':scope > .timeline-item', gapDesktop: 68, gapMobile: 48 }
+  { gridSel: '.project-grid', cardSel: ':scope > .project-card', gapDesktop: 88, gapMobile: 56, withThreads: true },
+  { gridSel: '.timeline', cardSel: ':scope > .timeline-item', gapDesktop: 32, gapMobile: 24, withThreads: false }
 ];
 let scheduleDeckUpdate = () => {};
 
@@ -28,11 +28,12 @@ document.querySelectorAll('.reveal').forEach((element) => observer.observe(eleme
 
 const svgNS = 'http://www.w3.org/2000/svg';
 const activeDecks = deckConfigs
-  .map(({ gridSel, cardSel, gapDesktop, gapMobile }) => {
+  .map(({ gridSel, cardSel, gapDesktop, gapMobile, withThreads }) => {
     const grid = document.querySelector(gridSel);
     const cards = grid ? [...grid.querySelectorAll(cardSel)] : [];
     if (cards.length < 2) return null;
     cards.forEach((card, idx) => card.style.setProperty('--card-i', String(idx)));
+    if (!withThreads) return { grid, cards, threadSvg: null, threads: [], gapDesktop, gapMobile };
     const threadSvg = document.createElementNS(svgNS, 'svg');
     threadSvg.classList.add('deck-threads');
     threadSvg.setAttribute('aria-hidden', 'true');
@@ -71,6 +72,7 @@ if (activeDecks.length) {
         card.style.filter = buried ? `brightness(${(1 - Math.min(depth, 5) * 0.08).toFixed(3)})` : '';
       });
 
+      if (!threadSvg) return;
       const gridRect = grid.getBoundingClientRect();
       const restGap = isMobile ? gapMobile : gapDesktop;
       threadSvg.setAttribute('viewBox', `0 0 ${Math.max(1, gridRect.width)} ${Math.max(1, gridRect.height)}`);
