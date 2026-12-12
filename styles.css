@@ -811,3 +811,8 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
   .timeline-dot{left:-29.5px;top:20px}
   .timeline-card{padding:16px 18px}
 }
+/* Balanced 2x2 grid for 4 certificates */
+.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+@media(max-width:640px){
+  .cert-grid{grid-template-columns:1fr}
+}
