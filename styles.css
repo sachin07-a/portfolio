@@ -784,6 +784,7 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 .timeline-item{position:relative}
 .timeline-dot{position:absolute;left:-35.5px;top:24px;width:13px;height:13px;border-radius:50%;border:2.5px solid #ffffff;box-shadow:0 0 0 4px rgba(22,163,74,.14)}
 .dot-green{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+.dot-teal{background:#0f766e;box-shadow:0 0 0 4px rgba(15,118,110,.16)}
 .dot-purple{background:#5b3df5;box-shadow:0 0 0 4px rgba(91,61,245,.16)}
 .dot-orange{background:#d94e1f;box-shadow:0 0 0 4px rgba(217,78,31,.16)}
 .timeline-card{
@@ -796,8 +797,9 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 }
 .timeline-card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 14px 30px rgba(15,23,42,.1)}
 .timeline-date{margin:0 0 6px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#15803d}
-.timeline-item:nth-child(2) .timeline-date{color:#5b3df5}
-.timeline-item:nth-child(3) .timeline-date{color:#d94e1f}
+.timeline-item:nth-child(2) .timeline-date{color:#0f766e}
+.timeline-item:nth-child(3) .timeline-date{color:#5b3df5}
+.timeline-item:nth-child(4) .timeline-date{color:#d94e1f}
 .timeline-card h3{font-size:19px;letter-spacing:-.03em;font-weight:600;margin:0 0 6px;color:var(--ink)}
 .timeline-card p:last-child{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
 @media(max-width:800px){
