@@ -120,7 +120,6 @@ body{background:#050505}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .ticker-track{animation:none}
 }
 /* Open borderless Get in touch section */
 .contact{border-top:1px solid var(--line);padding-top:138px}
@@ -258,4 +257,10 @@ body{overflow-x:clip}
 .project-tags .tech-icon img{width:19px;height:19px;display:block;object-fit:contain}
 @media(hover:none),(pointer:coarse){
   .tag-list .tech-icon:hover{transform:none}
+}
+/* Seamless full-width ticker marquee */
+.ticker-track{width:max-content;justify-content:flex-start;padding:18px 34px 18px 0;animation:drift 48s linear infinite;will-change:transform}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:800px){
+  .ticker-track{padding:14px 24px 14px 0;gap:24px}
 }
