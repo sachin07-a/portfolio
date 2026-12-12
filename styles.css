@@ -249,3 +249,13 @@ body{overflow-x:clip}
   .site-header .nav-links{gap:6px;flex-wrap:wrap;justify-content:center}
   .site-header .nav-links a{padding:5px 10px}
 }
+/* Colorful tech-stack SVG icon tiles */
+.tag-list{align-items:center}
+.tag-list .tech-icon{width:44px;height:44px;padding:9px;border-radius:12px;display:inline-grid;place-items:center;background:#0d0d0d;transition:transform .2s ease,border-color .2s ease}
+.tag-list .tech-icon img{width:24px;height:24px;display:block;object-fit:contain}
+.tag-list .tech-icon:hover{transform:translateY(-2px);border-color:var(--acid)}
+.project-tags .tech-icon{width:34px;height:34px;padding:6px;border-radius:10px;display:inline-grid;place-items:center;background:rgba(255,255,255,.03)}
+.project-tags .tech-icon img{width:19px;height:19px;display:block;object-fit:contain}
+@media(hover:none),(pointer:coarse){
+  .tag-list .tech-icon:hover{transform:none}
+}
