@@ -400,3 +400,101 @@ if (railItems.length) {
   window.addEventListener('hashchange', onRailScroll, { passive: true });
   updateRail();
 }
+
+const spCard = document.querySelector('[data-lanyard-id]');
+if (spCard) {
+  const discordId = (spCard.getAttribute('data-lanyard-id') || '').trim();
+  const artEl = spCard.querySelector('[data-sp-art]');
+  const statusEl = spCard.querySelector('[data-sp-status]');
+  const pillTextEl = spCard.querySelector('[data-sp-pill-text]');
+  const titleEl = spCard.querySelector('[data-sp-title]');
+  const artistEl = spCard.querySelector('[data-sp-artist]');
+  const progressWrap = spCard.querySelector('[data-sp-progress]');
+  const barEl = spCard.querySelector('[data-sp-bar]');
+  const elapsedEl = spCard.querySelector('[data-sp-elapsed]');
+  const durationEl = spCard.querySelector('[data-sp-duration]');
+  const defaultArt = artEl.innerHTML;
+  let activeTimestamps = null;
+  let tickTimer = null;
+
+  const fmtTime = (ms) => {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  };
+
+  const updateProgress = () => {
+    if (!activeTimestamps) return;
+    const total = Math.max(1000, activeTimestamps.end - activeTimestamps.start);
+    const elapsed = Math.max(0, Math.min(total, Date.now() - activeTimestamps.start));
+    barEl.style.width = `${((elapsed / total) * 100).toFixed(1)}%`;
+    elapsedEl.textContent = fmtTime(elapsed);
+    durationEl.textContent = fmtTime(total);
+  };
+
+  const applyPresence = (data) => {
+    const sp = data && data.listening_to_spotify ? data.spotify : null;
+    if (!sp) {
+      spCard.classList.add('is-idle');
+      spCard.href = 'https://open.spotify.com';
+      statusEl.textContent = 'Spotify · Offline';
+      pillTextEl.textContent = 'Idle';
+      titleEl.textContent = 'Not playing right now';
+      artistEl.textContent = 'Live status updates when playing';
+      artEl.innerHTML = defaultArt;
+      progressWrap.hidden = true;
+      activeTimestamps = null;
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      return;
+    }
+    spCard.classList.remove('is-idle');
+    spCard.href = sp.track_id ? `https://open.spotify.com/track/${encodeURIComponent(sp.track_id)}` : 'https://open.spotify.com';
+    statusEl.textContent = 'Listening on Spotify';
+    pillTextEl.textContent = 'Live';
+    titleEl.textContent = sp.song || 'Unknown track';
+    artistEl.textContent = sp.artist ? (sp.album ? `${sp.artist} · ${sp.album}` : sp.artist) : '';
+    if (sp.album_art_url) {
+      const img = document.createElement('img');
+      img.src = sp.album_art_url;
+      img.alt = `${sp.song || 'Track'} album cover`;
+      img.loading = 'lazy';
+      artEl.replaceChildren(img);
+    } else {
+      artEl.innerHTML = defaultArt;
+    }
+    if (sp.timestamps && sp.timestamps.start && sp.timestamps.end) {
+      activeTimestamps = sp.timestamps;
+      progressWrap.hidden = false;
+      updateProgress();
+      if (!tickTimer) tickTimer = setInterval(updateProgress, 1000);
+    } else {
+      progressWrap.hidden = true;
+      activeTimestamps = null;
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    }
+  };
+
+  if (discordId) {
+    fetch(`https://api.lanyard.rest/v1/users/${encodeURIComponent(discordId)}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => { if (res && res.success) applyPresence(res.data); })
+      .catch(() => {});
+
+    const connectSocket = () => {
+      let hb = null;
+      const ws = new WebSocket('wss://api.lanyard.rest/socket');
+      ws.addEventListener('message', (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: discordId } }));
+            hb = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 })); }, msg.d.heartbeat_interval);
+          } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+            applyPresence(msg.d);
+          }
+        } catch {}
+      });
+      ws.addEventListener('close', () => { if (hb) clearInterval(hb); });
+    };
+    try { connectSocket(); } catch {}
+  }
+}
