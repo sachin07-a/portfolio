@@ -325,5 +325,21 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 .skills-section .section-kicker span:first-child{color:#5b3df5}
 #work .section-kicker span:first-child,#work .project-type,#work .project-arrow{color:#d94e1f}
 #certificates .section-kicker span:first-child,#certificates .project-type,#certificates .project-arrow{color:#c82563}
+/* Glossy light-colored hero buttons and hover sheen */
+.hero-actions{gap:14px}
+.hero-actions .button{position:relative;overflow:hidden;border-radius:999px;padding:14px 24px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease,color .25s ease}
+.hero-actions .button:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.78) 50%,transparent 80%);transform:translateX(-140%);transition:transform .55s ease;pointer-events:none}
+.hero-actions .button:hover:before{transform:translateX(140%)}
+.hero-actions .button span{transition:transform .25s ease}
+.hero-actions .button-primary{background:linear-gradient(135deg,#e8ffa3 0%,#c7f9e2 55%,#d7f4ff 100%);color:#0c0c0c;border:1px solid rgba(15,118,110,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(15,118,110,.12),0 8px 20px rgba(47,111,27,.14)}
+.hero-actions .button-primary:hover{background:linear-gradient(135deg,#dfff85 0%,#b4f5d9 55%,#c5eeff 100%);border-color:rgba(15,118,110,.45);transform:translateY(-3px) scale(1.015);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 14px 28px rgba(15,118,110,.22)}
+.hero-actions .button-primary:hover span{transform:translateY(2px)}
+.hero-actions .button-quiet{background:linear-gradient(135deg,#eef4ff 0%,#e3ecff 55%,#f3e8ff 100%);color:#162447;border:1px solid rgba(91,61,245,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.96),inset 0 -2px 6px rgba(91,61,245,.08),0 6px 16px rgba(91,61,245,.1)}
+.hero-actions .button-quiet:hover{background:linear-gradient(135deg,#e2ecff 0%,#d7e4ff 55%,#e9d8ff 100%);color:#0c0c0c;border-color:rgba(91,61,245,.42);transform:translateY(-3px) scale(1.015);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 14px 26px rgba(91,61,245,.18)}
+.hero-actions .button-quiet:hover span{transform:translate(2px,-2px)}
+.hero-actions .button:active{transform:translateY(-1px) scale(.99)}
+@media(hover:none),(pointer:coarse){
+  .hero-actions .button:hover{transform:none}
+}
 /* Slightly narrower horizontal width for stacked project cards */
 .project-grid{max-width:960px;margin-inline:auto}
