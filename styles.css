@@ -53,7 +53,7 @@ body{background:#050505}
  @media(max-width:800px){.project-grid>.project-card{height:470px;min-height:470px}.project-grid .project-visual,.project-grid .compact-preview{height:220px}}
  .art-avatar{width:232px;height:232px;border-radius:28px}
  .art-avatar img{border-radius:22px;border:0}
- .visual-plant .visual-chip,.visual-plant .visual-caption,.visual-porsche .visual-chip,.visual-porsche .visual-caption,.visual-eduflex .visual-chip,.visual-eduflex .visual-caption{z-index:1}
+ .visual-proxy .visual-chip,.visual-proxy .visual-caption,.visual-plant .visual-chip,.visual-plant .visual-caption,.visual-porsche .visual-chip,.visual-porsche .visual-caption,.visual-eduflex .visual-chip,.visual-eduflex .visual-caption{z-index:1}
  @media(max-width:800px){.art-avatar{width:176px;height:176px;right:12px}.art-avatar img{border-radius:20px}}
 /* Mobile, tablet, and touch compatibility */
 @media(max-width:1024px){
@@ -289,3 +289,4 @@ body{overflow-x:clip}
   .project-grid>.project-card:nth-child(3),.project-grid>.project-card:nth-child(5),.project-grid>.project-card:nth-child(6){min-height:420px}
   .project-grid .visual-swiggy,.project-grid .visual-porsche,.project-grid .visual-eduflex{height:215px;min-height:215px}
 }
+.visual-proxy .project-shot{object-position:62% center;filter:none}
