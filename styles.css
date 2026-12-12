@@ -835,3 +835,29 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 @media(max-width:520px){
   .cert-grid{grid-template-columns:1fr}
 }
+/* Sticky scroll-stacking deck effect for Journey milestones */
+.timeline{padding-left:0;border-left:0;gap:68px;position:relative}
+.timeline>.timeline-item{
+  position:sticky;
+  top:calc(72px + var(--card-i,0)*18px);
+  z-index:calc(1 + var(--card-i,0));
+  transform-origin:top center;
+}
+.timeline>.timeline-item.reveal-delay{transition-delay:0s}
+.timeline>.timeline-item.is-buried{transition:opacity .75s ease}
+.timeline .timeline-dot{left:26px;top:26px;width:8px;height:8px;border:0;z-index:2}
+.timeline .timeline-card{
+  min-height:152px;
+  display:flex;
+  flex-direction:column;
+  padding:22px 26px;
+  background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(135deg,rgba(167,243,208,.88) 0%,rgba(186,230,253,.85) 38%,rgba(221,214,254,.88) 72%,rgba(254,205,211,.8) 100%) border-box;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),0 0 0 1px rgba(15,23,42,.06),0 -12px 28px rgba(15,23,42,.08),0 8px 22px rgba(15,23,42,.05);
+}
+.timeline .timeline-date{padding-left:18px}
+@media(max-width:800px){
+  .timeline{padding-left:0;gap:48px}
+  .timeline>.timeline-item{top:calc(24px + var(--card-i,0)*13px)}
+  .timeline .timeline-dot{left:20px;top:22px}
+  .timeline .timeline-card{min-height:164px;padding:18px 20px}
+}
