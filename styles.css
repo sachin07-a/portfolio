@@ -641,13 +641,15 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
   .contact-links a{justify-content:center;padding:11px 14px}
 }
 /* Contact bottom row with live Spotify widget beside social buttons */
-.contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:44px}
-.contact-bottom .contact-links{margin-top:0}
+.contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px}
+.contact-bottom .contact-links{margin-top:0;gap:10px}
+.contact-bottom .contact-links a{padding:10px 15px}
 .spotify-card{
   display:flex;
   align-items:center;
   gap:13px;
-  width:min(340px,100%);
+  width:min(320px,100%);
+  margin-left:auto;
   padding:12px 14px;
   border-radius:18px;
   border:1.5px solid transparent;
