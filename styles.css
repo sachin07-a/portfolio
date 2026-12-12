@@ -509,49 +509,83 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 @media(max-width:640px){
   .gh-graph-card{padding:16px 16px 14px;margin-top:18px}
 }
-/* Floating vertical dot navigation rail (expands on hover to show sections) */
+/* Floating vertical dot navigation rail (expands on hover into borderless INDEX list) */
 .section-rail{
   position:fixed;
-  right:18px;
+  right:20px;
   top:50%;
   transform:translateY(-50%);
   z-index:40;
   display:flex;
   flex-direction:column;
   align-items:flex-end;
-  gap:4px;
-  max-width:26px;
-  padding:8px 6px;
+  gap:8px;
+  max-width:24px;
+  padding:6px;
   overflow:hidden;
-  border-radius:16px;
-  border:1.5px solid transparent;
+  border:0;
   background:transparent;
-  transition:max-width .28s cubic-bezier(.2,.8,.2,1),padding .24s ease,background .24s ease,box-shadow .24s ease;
+  box-shadow:none;
+  transition:max-width .28s cubic-bezier(.2,.8,.2,1),padding .24s ease,background .24s ease;
 }
 .section-rail:hover,.section-rail:focus-within{
-  max-width:176px;
-  padding:10px;
-  background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)) padding-box,linear-gradient(135deg,rgba(167,243,208,.92) 0%,rgba(186,230,253,.9) 38%,rgba(221,214,254,.92) 72%,rgba(254,205,211,.85) 100%) border-box;
-  backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),0 14px 34px rgba(15,23,42,.12);
+  max-width:170px;
+  padding:8px 10px 8px 14px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(6px);
 }
+.rail-title{
+  width:100%;
+  text-align:left;
+  height:0;
+  margin-bottom:0;
+  overflow:hidden;
+  font:600 10.5px/1 var(--mono);
+  letter-spacing:.2em;
+  color:#9ca3af;
+  opacity:0;
+  transform:translateX(8px);
+  pointer-events:none;
+  transition:height .22s ease,margin .22s ease,opacity .2s ease,transform .22s ease;
+}
+.section-rail:hover .rail-title,.section-rail:focus-within .rail-title{height:14px;margin-bottom:6px;opacity:1;transform:translateX(0)}
 .rail-item{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:flex-end;
   gap:10px;
   width:100%;
-  padding:5px 4px;
-  border-radius:10px;
-  color:var(--muted);
-  font:500 11.5px/1 var(--mono);
-  letter-spacing:.03em;
+  padding:4px 0;
+  color:#9ca3af;
+  font:400 12.5px/1.2 var(--mono);
+  letter-spacing:.02em;
   white-space:nowrap;
-  transition:color .18s ease,background .18s ease;
+  background:transparent;
+  transition:color .18s ease;
 }
-.section-rail:hover .rail-item,.section-rail:focus-within .rail-item{padding:6px 9px}
-.rail-item:hover,.rail-item:focus-visible{color:var(--ink);background:rgba(22,163,74,.08);outline:none}
-.rail-item.is-active{color:var(--ink)}
+.section-rail:hover .rail-item,.section-rail:focus-within .rail-item{justify-content:flex-start;padding-left:20px}
+.rail-item:before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:50%;
+  width:12px;
+  height:1px;
+  background:#cbd5e1;
+  opacity:0;
+  transform:translateY(-50%) scaleX(.4);
+  transform-origin:left center;
+  transition:opacity .18s ease,transform .2s ease,background .18s ease;
+}
+.section-rail:hover .rail-item.is-active:before,.section-rail:focus-within .rail-item.is-active:before,
+.section-rail:hover .rail-item:hover:before,.section-rail:focus-within .rail-item:focus-visible:before{
+  opacity:1;
+  transform:translateY(-50%) scaleX(1);
+}
+.rail-item:hover,.rail-item:focus-visible{color:#0c0c0c;outline:none}
+.rail-item:hover:before{background:#94a3b8}
+.rail-item.is-active{color:#0c0c0c;font-weight:500}
 .rail-label{opacity:0;transform:translateX(8px);transition:opacity .2s ease,transform .22s ease}
 .section-rail:hover .rail-label,.section-rail:focus-within .rail-label{opacity:1;transform:translateX(0)}
 .rail-dot{
@@ -560,11 +594,10 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
   border-radius:999px;
   background:rgba(12,12,12,.22);
   flex-shrink:0;
-  transition:height .24s cubic-bezier(.2,.8,.2,1),background .2s ease,transform .2s ease;
+  transition:height .24s cubic-bezier(.2,.8,.2,1),opacity .18s ease,background .2s ease;
 }
-.rail-item:hover .rail-dot{background:rgba(12,12,12,.58);transform:scale(1.15)}
 .rail-item.is-active .rail-dot{height:20px;background:#0c0c0c}
-.section-rail:hover .rail-item.is-active .rail-dot{height:14px;background:#16a34a}
+.section-rail:hover .rail-dot,.section-rail:focus-within .rail-dot{opacity:0;width:0;margin:0}
 @media(max-width:1024px){
   .section-rail{display:none}
 }
