@@ -194,3 +194,38 @@ body{overflow-x:clip}
   .project-grid>.project-card{min-height:405px}
   .project-grid .project-visual,.project-grid .project-featured .project-visual{height:160px;min-height:160px}
 }
+/* Certificates section */
+.certificates{border-top:1px solid var(--line)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cert-card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);transition:transform .3s ease,border-color .3s ease;overflow:hidden}
+.cert-card:hover{transform:translateY(-6px);border-color:var(--acid)}
+.cert-preview{aspect-ratio:16/11.3;background:#111;border-bottom:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden}
+.cert-preview img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.cert-card:hover .cert-preview img{transform:scale(1.025)}
+.cert-body{padding:22px 22px 8px}
+.cert-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.cert-body h3{font-size:22px;letter-spacing:-.04em;font-weight:500;margin:0 0 8px}
+.cert-issuer{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.cert-card .project-tags{padding:14px 22px 22px}
+@media(max-width:1024px){
+  .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .nav-links{gap:4px;font-size:11.5px}
+  .nav-links a{padding:6px}
+}
+@media(max-width:640px){
+  .cert-grid{grid-template-columns:1fr;gap:18px}
+  .cert-body{padding:18px 18px 6px}
+  .cert-card .project-tags{padding:12px 18px 18px}
+}
+@media(hover:none),(pointer:coarse){
+  .cert-card:hover,.cert-card:hover .cert-preview img{transform:none}
+}
+/* Resume download link */
+.resume-row{margin-top:28px}
+.resume-download{border:2px solid var(--acid);color:var(--acid);background:transparent}
+.resume-download:hover{background:var(--acid);color:#050505}
+@media(max-width:480px){
+  .resume-download{width:100%;justify-content:center}
+}
