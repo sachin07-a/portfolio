@@ -446,3 +446,8 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
   .gh-heatmap-card{padding:16px 16px 14px;margin-top:40px}
   .gh-total{font-size:14px}
 }
+/* Dedicated GitHub commits section */
+.commits{border-top:1px solid var(--line)}
+.commits .gh-heatmap-card{margin-top:0}
+#commits h2 span{display:inline-block;padding-bottom:.18em;margin-bottom:-.18em;-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(110deg,#16a34a 0%,#0f766e 100%)}
+#commits .section-kicker span:first-child{color:#16a34a}
