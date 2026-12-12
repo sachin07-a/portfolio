@@ -53,7 +53,7 @@ body{background:#050505}
  @media(max-width:800px){.project-grid>.project-card{height:470px;min-height:470px}.project-grid .project-visual,.project-grid .compact-preview{height:220px}}
  .art-avatar{width:232px;height:232px;border-radius:28px}
  .art-avatar img{border-radius:22px;border:0}
- .visual-porsche .visual-chip,.visual-porsche .visual-caption,.visual-eduflex .visual-chip,.visual-eduflex .visual-caption{z-index:1}
+ .visual-plant .visual-chip,.visual-plant .visual-caption,.visual-porsche .visual-chip,.visual-porsche .visual-caption,.visual-eduflex .visual-chip,.visual-eduflex .visual-caption{z-index:1}
  @media(max-width:800px){.art-avatar{width:176px;height:176px;right:12px}.art-avatar img{border-radius:20px}}
 /* Mobile, tablet, and touch compatibility */
 @media(max-width:1024px){
@@ -238,8 +238,8 @@ body{overflow-x:clip}
 }
 /* Neutral card hover borders and dark labels on card images */
 .project-card:hover,.cert-card:hover{border-color:var(--line);background:var(--panel)}
-.visual-swiggy .visual-chip,.visual-porsche .visual-chip,.visual-eduflex .visual-chip{color:#050505;font-weight:500}
-.visual-porsche .visual-caption,.visual-eduflex .visual-caption{color:rgba(5,5,5,.72)}
+.visual-plant .visual-chip,.visual-swiggy .visual-chip,.visual-porsche .visual-chip,.visual-eduflex .visual-chip{color:#050505;font-weight:500}
+.visual-plant .visual-caption,.visual-porsche .visual-caption,.visual-eduflex .visual-caption{color:rgba(5,5,5,.78)}
 /* Round-edged navigation buttons */
 .site-header .nav-links{gap:10px}
 .site-header .nav-links a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;transition:color .2s ease,border-color .2s ease,background .2s ease}
