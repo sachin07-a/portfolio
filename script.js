@@ -7,8 +7,7 @@ if (glow && window.matchMedia('(pointer: fine)').matches) {
 }
 
 const deckConfigs = [
-  { gridSel: '.project-grid', cardSel: ':scope > .project-card', gapDesktop: 88, gapMobile: 56, withThreads: true },
-  { gridSel: '.timeline', cardSel: ':scope > .timeline-item', gapDesktop: 32, gapMobile: 24, withThreads: false }
+  { gridSel: '.project-grid', cardSel: ':scope > .project-card', gapDesktop: 88, gapMobile: 56, withThreads: true }
 ];
 let scheduleDeckUpdate = () => {};
 
@@ -16,7 +15,7 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('is-visible');
-      if (entry.target.classList.contains('project-card') || entry.target.classList.contains('timeline-item')) {
+      if (entry.target.classList.contains('project-card')) {
         scheduleDeckUpdate();
         setTimeout(scheduleDeckUpdate, 780);
       }
