@@ -148,11 +148,11 @@ if (ghCard) {
     grad.setAttribute('y2', '1');
     const s1 = document.createElementNS(svgNS, 'stop');
     s1.setAttribute('offset', '0%');
-    s1.setAttribute('stop-color', '#3b82f6');
+    s1.setAttribute('stop-color', '#22c55e');
     s1.setAttribute('stop-opacity', '0.22');
     const s2 = document.createElementNS(svgNS, 'stop');
     s2.setAttribute('offset', '100%');
-    s2.setAttribute('stop-color', '#3b82f6');
+    s2.setAttribute('stop-color', '#22c55e');
     s2.setAttribute('stop-opacity', '0');
     grad.append(s1, s2);
     defs.appendChild(grad);
@@ -280,7 +280,7 @@ if (ghCard) {
     if (scroller) scroller.scrollLeft = scroller.scrollWidth;
     if (graphWrap) {
       if (rangeEl) rangeEl.textContent = 'Live GitHub';
-      graphWrap.innerHTML = `<img class="gh-fallback-chart" src="https://github-readme-activity-graph.vercel.app/graph?username=${encodeURIComponent(user)}&theme=github-light&hide_border=true&area=true" alt="GitHub contribution graph for ${user}" loading="lazy" />`;
+      graphWrap.innerHTML = `<img class="gh-fallback-chart" src="https://github-readme-activity-graph.vercel.app/graph?username=${encodeURIComponent(user)}&bg_color=ffffff&color=16a34a&line=22c55e&point=16a34a&area=true&hide_border=true" alt="GitHub contribution graph for ${user}" loading="lazy" />`;
       if (graphScroller) graphScroller.scrollLeft = graphScroller.scrollWidth;
     }
   };
