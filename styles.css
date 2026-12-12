@@ -238,6 +238,6 @@ body{overflow-x:clip}
   .header-social-link:hover{transform:none}
 }
 /* Neutral card hover borders and dark labels on card images */
-.project-card:hover,.cert-card:hover{border-color:var(--line)}
+.project-card:hover,.cert-card:hover{border-color:var(--line);background:var(--panel)}
 .visual-swiggy .visual-chip,.visual-porsche .visual-chip,.visual-eduflex .visual-chip{color:#050505;font-weight:500}
 .visual-porsche .visual-caption,.visual-eduflex .visual-caption{color:rgba(5,5,5,.72)}
