@@ -343,3 +343,10 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 }
 /* Slightly narrower horizontal width for stacked project cards */
 .project-grid{max-width:960px;margin-inline:auto}
+/* Live pill button replacing corner arrow on project cards */
+.live-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#ececec;border:1px solid rgba(12,12,12,.1);color:#3f444a;font:500 13px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.live-badge:hover{background:#e2e2e2;border-color:rgba(12,12,12,.22);color:#0c0c0c;transform:translateY(-1px)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#00b875;flex-shrink:0}
+@media(hover:none),(pointer:coarse){
+  .live-badge:hover{transform:none}
+}
