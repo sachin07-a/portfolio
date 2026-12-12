@@ -1,8 +1,10 @@
 const glow = document.querySelector('.cursor-glow');
-window.addEventListener('pointermove', (event) => {
-  glow.style.left = `${event.clientX}px`;
-  glow.style.top = `${event.clientY}px`;
-});
+if (glow && window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener('pointermove', (event) => {
+    glow.style.left = `${event.clientX}px`;
+    glow.style.top = `${event.clientY}px`;
+  }, { passive: true });
+}
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
