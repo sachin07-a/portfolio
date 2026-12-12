@@ -241,3 +241,11 @@ body{overflow-x:clip}
 .project-card:hover,.cert-card:hover{border-color:var(--line);background:var(--panel)}
 .visual-swiggy .visual-chip,.visual-porsche .visual-chip,.visual-eduflex .visual-chip{color:#050505;font-weight:500}
 .visual-porsche .visual-caption,.visual-eduflex .visual-caption{color:rgba(5,5,5,.72)}
+/* Round-edged navigation buttons */
+.site-header .nav-links{gap:10px}
+.site-header .nav-links a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.site-header .nav-links a:hover{color:var(--acid);border-color:var(--acid);background:rgba(216,255,62,.06)}
+@media(max-width:800px){
+  .site-header .nav-links{gap:6px;flex-wrap:wrap;justify-content:center}
+  .site-header .nav-links a{padding:5px 10px}
+}
