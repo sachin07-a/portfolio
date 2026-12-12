@@ -264,3 +264,12 @@ body{overflow-x:clip}
 @media(max-width:800px){
   .ticker-track{padding:14px 24px 14px 0;gap:24px}
 }
+/* Dynamic thread linking stacked project cards */
+.project-grid{gap:88px}
+.deck-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;overflow:visible}
+.deck-thread-group{transition:opacity .12s linear}
+.deck-thread-line{fill:none;stroke:var(--acid);stroke-width:1.75;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(216,255,62,.45))}
+.deck-thread-pin{fill:#050505;stroke:var(--acid);stroke-width:1.75}
+@media(max-width:800px){
+  .project-grid{gap:56px}
+}
