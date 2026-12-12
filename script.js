@@ -108,3 +108,97 @@ if (deckCards.length > 1) {
   window.addEventListener('load', scheduleDeckUpdate, { passive: true });
   updateDeck();
 }
+
+const ghCard = document.querySelector('[data-gh-user]');
+if (ghCard) {
+  const user = ghCard.getAttribute('data-gh-user');
+  const board = ghCard.querySelector('[data-gh-board]');
+  const scroller = ghCard.querySelector('[data-gh-scroll]');
+  const totalEl = ghCard.querySelector('[data-gh-total]');
+  const noteEl = ghCard.querySelector('[data-gh-note]');
+  const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const renderFallback = () => {
+    totalEl.textContent = 'Live GitHub contribution history';
+    board.style.display = 'block';
+    board.innerHTML = `<img class="gh-fallback-chart" src="https://ghchart.rshah.org/2f6f1b/${encodeURIComponent(user)}" alt="GitHub contribution heatmap for ${user}" loading="lazy" />`;
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+  };
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`, { cache: 'no-store', signal: ctrl.signal })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+    .then((data) => {
+      clearTimeout(timer);
+      const days = Array.isArray(data.contributions) ? data.contributions : [];
+      if (!days.length) return renderFallback();
+
+      const total = data.total && typeof data.total.lastYear === 'number'
+        ? data.total.lastYear
+        : days.reduce((sum, d) => sum + (d.count || 0), 0);
+      const latest = days[days.length - 1];
+      totalEl.textContent = `${total.toLocaleString()} contributions in the last year`;
+      if (latest && latest.date) {
+        const [, m, d] = latest.date.split('-').map(Number);
+        noteEl.textContent = `Latest activity synced · ${monthsShort[m - 1]} ${d} (${latest.count} today)`;
+      }
+
+      const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+      const totalSlots = firstDow + days.length;
+      const numWeeks = Math.ceil(totalSlots / 7);
+
+      const monthsRow = document.createElement('div');
+      monthsRow.className = 'gh-months';
+      monthsRow.style.gridTemplateColumns = `repeat(${numWeeks}, 11px)`;
+      let lastMonth = -1;
+      let lastLabelCol = -4;
+      for (let w = 0; w < numWeeks; w++) {
+        const idx = Math.max(0, w * 7 - firstDow);
+        const sample = days[idx];
+        if (!sample) continue;
+        const m = Number(sample.date.split('-')[1]) - 1;
+        if (m !== lastMonth && w - lastLabelCol >= 3) {
+          const span = document.createElement('span');
+          span.textContent = monthsShort[m];
+          span.style.gridColumn = String(w + 1);
+          monthsRow.appendChild(span);
+          lastMonth = m;
+          lastLabelCol = w;
+        }
+      }
+
+      const daysCol = document.createElement('div');
+      daysCol.className = 'gh-days';
+      ['Mon', 'Wed', 'Fri'].forEach((label) => {
+        const s = document.createElement('span');
+        s.textContent = label;
+        daysCol.appendChild(s);
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'gh-grid';
+      const frag = document.createDocumentFragment();
+      for (let p = 0; p < firstDow; p++) {
+        const pad = document.createElement('span');
+        pad.className = 'gh-cell is-pad';
+        frag.appendChild(pad);
+      }
+      days.forEach(({ date, count, level }) => {
+        const cell = document.createElement('span');
+        cell.className = 'gh-cell';
+        cell.dataset.level = String(Math.max(0, Math.min(4, level || 0)));
+        const [y, m, d] = date.split('-').map(Number);
+        const label = count === 0 ? 'No contributions' : `${count} contribution${count === 1 ? '' : 's'}`;
+        cell.title = `${label} on ${monthsShort[m - 1]} ${d}, ${y}`;
+        frag.appendChild(cell);
+      });
+      grid.appendChild(frag);
+      board.replaceChildren(monthsRow, daysCol, grid);
+      if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+    })
+    .catch(() => {
+      clearTimeout(timer);
+      renderFallback();
+    });
+}
