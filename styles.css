@@ -484,3 +484,4 @@ h1 em{background-image:linear-gradient(110deg,#1f7a1f 0%,#0f766e 55%,#4d7c0f 100
 }
 .tag-list .tech-icon img,.project-tags .tech-icon img{position:relative;z-index:1;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .tag-list .tech-icon:hover img,.tag-list .tech-icon:active img,.project-tags .tech-icon:hover img,.project-tags .tech-icon:active img{transform:scale(1.08)}
+.skill-group-wide{grid-column:1/-1}
