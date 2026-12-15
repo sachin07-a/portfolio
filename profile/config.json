@@ -1,0 +1,119 @@
+{
+  "username": "sachin07-a",
+  "shortName": "SACHIN",
+  "role": "CSE (AI & DS) Student @ DSU · Web & Applied AI Developer",
+  "location": "Bangalore, India",
+  "photo": "profile/assets/photo.png",
+  "photoCrop": {
+    "left": 145,
+    "top": 0,
+    "width": 1030,
+    "height": 1030
+  },
+  "about": [
+    {
+      "message": "feat: building ANTI-PROXY1 smart attendance with face biometrics & GPS",
+      "date": "today"
+    },
+    {
+      "message": "study: sharpening DSA in C++ & Python + prompt engineering workflows",
+      "date": "this week"
+    },
+    {
+      "message": "ship: launched interactive portfolio & REA-PLANT Pomodoro garden app",
+      "date": "last month"
+    },
+    {
+      "message": "init: started B.Tech CSE (AI & Data Science) at DSU Bangalore",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    "Python",
+    "C++",
+    "C",
+    "JavaScript",
+    "TypeScript",
+    "SQL",
+    "HTML5",
+    "CSS3",
+    "React",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "FastAPI",
+    "MongoDB",
+    "Git",
+    "VS Code"
+  ],
+  "projects": [
+    {
+      "name": "ANTI-PROXY1",
+      "url": "https://github.com/sachin07-a/ANTI-PROXY1",
+      "description": "Smart attendance system using face biometrics and GPS geofencing.",
+      "language": "Python",
+      "tags": ["FastAPI", "React", "Vite"]
+    },
+    {
+      "name": "rea-plant",
+      "url": "https://github.com/sachin07-a/rea-plant",
+      "description": "Plant-meets-Pomodoro focus app reverse-engineered with REA-Skill.",
+      "language": "TypeScript",
+      "tags": ["React", "Node.js", "CSS3"]
+    },
+    {
+      "name": "UI-PAGE-4",
+      "url": "https://github.com/sachin07-a/UI-PAGE-4",
+      "description": "Swiggy landing page UI clone built with HTML5 and Tailwind CSS.",
+      "language": "HTML",
+      "tags": ["HTML5", "Tailwind CSS", "UI"]
+    },
+    {
+      "name": "UI-PAGE-2",
+      "url": "https://github.com/sachin07-a/UI-PAGE-2",
+      "description": "Porsche 911 GT3 automotive landing page handcrafted with HTML5 & CSS3.",
+      "language": "CSS",
+      "tags": ["HTML5", "CSS3", "Design"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://sachin07-a.github.io/portfolio/",
+      "icon": "portfolio"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sachin-a-23a585429/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "DEV.to",
+      "url": "https://dev.to/sachin07a",
+      "icon": "devdotto"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:108.pixell@gmail.com",
+      "icon": "gmail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "faceShades": ["#F9D5CE", "#F5B3AA", "#EE857A", "#E64C48", "#E1141A", "#B80E14", "#7D070B"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "faceShades": ["#4A0D12", "#6A0F15", "#8E1118", "#B8131A", "#E1141A", "#FF5A5E", "#FF9EA1"]
+    }
+  }
+}
