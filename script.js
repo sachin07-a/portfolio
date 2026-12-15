@@ -295,9 +295,8 @@ if (ghCard) {
     board.innerHTML = `<img class="gh-fallback-chart" src="https://ghchart.rshah.org/2f6f1b/${encodeURIComponent(user)}" alt="GitHub contribution heatmap for ${user}" loading="lazy" />`;
     if (scroller) scroller.scrollLeft = scroller.scrollWidth;
     if (graphWrap) {
-      if (rangeEl) rangeEl.textContent = 'Live GitHub';
-      graphWrap.innerHTML = `<img class="gh-fallback-chart" src="https://github-readme-activity-graph.vercel.app/graph?username=${encodeURIComponent(user)}&bg_color=ffffff&color=16a34a&line=22c55e&point=16a34a&area=true&hide_border=true" alt="GitHub contribution graph for ${user}" loading="lazy" />`;
-      if (graphScroller) graphScroller.scrollLeft = graphScroller.scrollWidth;
+      if (rangeEl) rangeEl.textContent = 'View on GitHub';
+      graphWrap.innerHTML = `<p class="gh-note">Contribution graph is temporarily unavailable — <a href="https://github.com/${encodeURIComponent(user)}" target="_blank" rel="noreferrer">view live activity on GitHub ↗</a>.</p>`;
     }
   };
 
